@@ -6,6 +6,7 @@ import Resume from './pages/Resume';
 import Contact from './pages/Contact';
 import Projects from './pages/Projects';
 import Skills from './pages/Skills';
+import Hero from './pages/Hero';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
 const darkTheme = createTheme({
@@ -41,7 +42,8 @@ function App() {
           <Sidebar />
           <Box sx={{ flexGrow: 1, p: 3 }}>
             <Routes>
-              <Route path="/" element={<AboutMe />} />
+              <Route path="/" element={<Hero/>} />
+              <Route path="/aboutme" element={<AboutMe />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/skills" element={<Skills />} />
               <Route path="/resume" element={<Resume />} />

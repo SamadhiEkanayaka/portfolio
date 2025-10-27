@@ -1,21 +1,29 @@
 import React from 'react'
-import { Box, List, ListItem, ListItemButton, ListItemText, Typography } from '@mui/material'
+import { Box, List, ListItem, ListItemButton, ListItemText, Typography, IconButton, Divider } from '@mui/material'
 import Letter from './Letter'
 import { useNavigate, useLocation } from 'react-router-dom';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import EmailIcon from '@mui/icons-material/Email';
 
 const Sidebar = () => {
     const navigate = useNavigate();
-    const location = useLocation();
 
     const menuItems = [
-        { text: "About", path: "/" },
+        { text: "Home", path: "/" },
+        { text: "About", path: "/aboutme" },
         { text: "Projects", path: "/projects" },
         { text: "Skills", path: "/skills" },
         { text: "Resume", path: "/resume" },
         { text: "Contact", path: "/contact" },
     ];
 
-    const isActive = (path) => location.pathname === path;
+    const socialLinks = [
+        { icon: <LinkedInIcon />, url: 'http://linkedin.com/in/samadhi-ekanayaka-0082ba265', label: 'LinkedIn' },
+        { icon: <GitHubIcon />, url: 'https://github.com/SamadhiEkanayaka', label: 'GitHub' },
+        { icon: <EmailIcon />, url: 'samadhiekanayaka221@gmail.com', label: 'Email' },
+    ];
+
 
     return (
         <Box sx={{
@@ -34,6 +42,7 @@ const Sidebar = () => {
                 flexDirection: "column",
                 alignItems: "center",
                 gap: 1,
+                mt: '20%',
                 textAlign: "center",
             }}>
                 <Letter />
@@ -41,27 +50,61 @@ const Sidebar = () => {
                 <Typography variant="caption" color="text.secondary">Software Engineer</Typography>
 
                 <List>
-                    {menuItems.map((item, index) =>
-                        <ListItem key={index} dissablePadding>
-                            <ListItemButton 
-                                onClick={() => navigate(item.path)} 
-                                sx={{
-                                    // bgcolor: isActive(item.path) ? 'text.secondary' : 'transparent',
-                                    // color: isActive(item.path) ? 'white' : 'text.secondary',
-                                    // mb: 0.5
-                                    borderRadius: 1,
-                                    '&:hover': { bgcolor: 'text.secondary', color: 'white', transition: 'all 0.2s ease-in-out' },
+                    {menuItems.map((item, index) => (
+                        <React.Fragment key={index}>
+                            <ListItem key={index} dissablePadding>
+                                <ListItemButton
+                                    onClick={() => navigate(item.path)}
+                                    sx={{
+                                        borderRadius: 1,
+                                        '&:hover': { bgcolor: 'text.secondary', color: 'white', transition: 'all 0.2s ease-in-out' },
                                     }}
-                                    >
-                                <ListItemText primary={item.text}>
+                                >
+                                    <ListItemText primary={item.text} />
+                                </ListItemButton>
+                            </ListItem>
 
-                                </ListItemText>
+                            {index < menuItems.contact && (
+                                <Divider sx={{ bgcolor: 'rgba(255,255,255,0.1)', my: 0.5 }} />
+                            )}
 
-                            </ListItemButton>
+                        </React.Fragment>
+                    )
 
-                        </ListItem>
+
                     )}
                 </List>
+                <Divider sx={{ bgcolor: 'rgba(255,255,255,0.1)' }} />
+
+                <Box sx={{
+
+                    display: 'flex',
+                    gap: 1.5
+
+                }}>
+                    {socialLinks.map((social, index) => (<IconButton
+                        key={index}
+                        component="a"
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.label}
+                        sx={{
+                            color: 'text.secondary',
+                            transition: 'all 0.3s ease',
+                            '&:hover': {
+                                color: '#005478',
+                                transform: 'translateY(-3px)',
+                            }
+                        }}
+                    >
+                        {social.icon}
+                    </IconButton>
+                    ))}
+
+                </Box>
+
+
             </Box>
         </Box>
     )
