@@ -14,7 +14,6 @@ const Sidebar = () => {
         { text: "About", path: "/aboutme" },
         { text: "Projects", path: "/projects" },
         { text: "Skills", path: "/skills" },
-        { text: "Resume", path: "/resume" },
         { text: "Contact", path: "/contact" },
     ];
 

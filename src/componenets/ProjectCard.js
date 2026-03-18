@@ -1,147 +1,118 @@
 import React from 'react';
-import { Box, Typography, Button, Chip } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 
-const ProjectCard = ({ 
-  title, 
-  description, 
-  image, 
-  techStack = [], 
-  repositoryUrl, 
-  
-}) => {
+const ProjectCard = ({ title, badge, description, image, techStack = [], repositoryUrl, demoUrl }) => {
   return (
     <Box
       sx={{
-        background: 'linear-gradient(135deg, #121212 0%, #1e1e1e 100%)',
-        borderRadius: 4,
-        p: 4,
-        border: '1px solid rgba(255, 255, 255, 0.1)',
-        maxWidth: 600,
-        transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+        display: 'flex', flexDirection: 'column',
+        background: 'linear-gradient(135deg, #121212 0%, #1a1a1a 100%)',
+        border: '1px solid rgba(255,255,255,0.08)',
+        borderRadius: '20px', overflow: 'hidden',
+        transition: 'transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s',
         '&:hover': {
           transform: 'translateY(-6px)',
-          boxShadow: '0 10px 30px rgba(0,188,212,0.1)',
+          boxShadow: '0 16px 40px rgba(0,188,212,0.1)',
+          borderColor: 'rgba(0,188,212,0.2)',
         },
       }}
     >
-
-      <Box
-        sx={{
-          width: '100%',
-          height: { xs: 180, md: 230 },
-          borderRadius: 3,
-          overflow: 'hidden',
-          mb: 3,
-          border: '1px solid rgba(255, 255, 255, 0.2)',
-        }}
-      >
+      {/* Image */}
+      <Box sx={{ position: 'relative', width: '100%', height: 200, overflow: 'hidden' }}>
         <Box
           component="img"
           src={image}
           alt={title}
           sx={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
+            width: '100%', height: '100%', objectFit: 'cover',
+            transition: 'transform 0.4s ease',
+            '.MuiBox-root:hover &': { transform: 'scale(1.05)' },
           }}
         />
-      </Box>
-
-      <Typography
-        variant="h5"
-        sx={{
-          color: '#fff',
-          fontWeight: 600,
-          mb: 1,
-          fontSize: { xs: '20px', md: '22px' },
-        }}
-      >
-        {title}
-      </Typography>
-
-      <Typography
-        variant="body2"
-        sx={{
-          color: 'rgba(255,255,255,0.8)',
-          mb: 3,
-          lineHeight: 1.6,
-        }}
-      >
-        {description}
-      </Typography>
-
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 3 }}>
-        {techStack.map((tech, index) => (
-          <Chip
-            key={index}
-            label={tech}
-            size="small"
+        {/* Gradient overlay */}
+        <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(18,18,18,0.7) 0%, transparent 50%)', pointerEvents: 'none' }} />
+        {/* Badge */}
+        {badge && (
+          <Box
             sx={{
-              bgcolor: 'rgba(255,255,255,0.08)',
-              borderRadius: '6px',
-              fontSize: '12px',
+              position: 'absolute', top: 12, left: 12,
+              px: '12px', py: '4px', borderRadius: '100px',
+              fontSize: 11, fontWeight: 500,
+              background: 'rgba(0,188,212,0.15)',
+              border: '1px solid rgba(0,188,212,0.3)',
+              color: '#00bcd4',
+              backdropFilter: 'blur(4px)',
             }}
-          />
-        ))}
+          >
+            {badge}
+          </Box>
+        )}
       </Box>
 
-      <Box
-        sx={{
-          display: 'flex',
-          gap: 2,
-          flexWrap: 'wrap',
-        }}
-      >
-        <Button
-          variant="outlined"
-          startIcon={<GitHubIcon />}
-          href={repositoryUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          sx={{
-            borderColor: '#00bcd4',
-            color: '#00bcd4',
-            px: 4,
-            py: 1,
-            borderRadius: '25px',
-            textTransform: 'none',
-            fontSize: '16px',
-            fontWeight: 600,
-            '&:hover': {
-              bgcolor: 'rgba(0,188,212,0.1)',
-              borderColor: '#0097a7',
-            },
-          }}
-        >
-          Repository
-        </Button>
+      {/* Body */}
+      <Box sx={{ p: '22px', display: 'flex', flexDirection: 'column', gap: 1.5, flex: 1 }}>
+        <Typography sx={{ fontFamily: '"Syne", sans-serif', fontSize: 18, fontWeight: 700, color: '#fff', lineHeight: 1.2 }}>
+          {title}
+        </Typography>
+        <Typography sx={{ fontSize: 13, color: 'rgba(232,232,232,0.6)', lineHeight: 1.65, fontWeight: 300, flex: 1 }}>
+          {description}
+        </Typography>
 
-        <Button
-          variant="contained"
-          startIcon={<VisibilityIcon />}
-          //href={moreUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          sx={{
-            bgcolor: '#005478',
-            color: 'white',
-            px: 4,
-            py: 1,
-            borderRadius: '25px',
-            textTransform: 'none',
-            fontSize: '16px',
-            fontWeight: 600,
-            '&:hover': {
-              bgcolor: '#0097a7',
-            },
-          }}
-        >
-          View More
-        </Button>
+        {/* Tech tags */}
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+          {techStack.map((tag) => (
+            <Box
+              key={tag}
+              sx={{
+                fontSize: 11, px: '10px', py: '3px', borderRadius: '100px',
+                background: 'rgba(255,255,255,0.05)',
+                border: '1px solid rgba(255,255,255,0.08)',
+                color: 'rgba(232,232,232,0.5)',
+              }}
+            >
+              {tag}
+            </Box>
+          ))}
+        </Box>
+
+        {/* Action buttons */}
+        <Box sx={{ display: 'flex', gap: 1.25, pt: 0.5 }}>
+          <Box
+            component="a"
+            href={repositoryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={{
+              flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
+              py: '10px', borderRadius: '100px',
+              border: '1px solid rgba(0,188,212,0.4)', background: 'transparent',
+              color: '#00bcd4', fontSize: 13, fontWeight: 500, textDecoration: 'none',
+              transition: 'all 0.2s',
+              '&:hover': { background: 'rgba(0,188,212,0.1)' },
+            }}
+          >
+            <GitHubIcon sx={{ fontSize: 15 }} /> Repository
+          </Box>
+          <Box
+            component="a"
+            href={demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={{
+              flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
+              py: '10px', borderRadius: '100px',
+              border: 'none', background: '#005478',
+              color: '#fff', fontSize: 13, fontWeight: 500, textDecoration: 'none',
+              transition: 'all 0.2s',
+              '&:hover': { background: '#0097a7' },
+            }}
+          >
+            <VisibilityIcon sx={{ fontSize: 15 }} /> View More
+          </Box>
+        </Box>
       </Box>
-
     </Box>
   );
 };
